@@ -58,7 +58,23 @@ TrustChain allows institutions to issue **secure digital certificates** with:
 
 ## 🏗️ Project Structure  
 
-
+TrustChain/
+│
+├── app.py
+├── database.py
+├── requirements.txt
+├── certificates.db
+│
+├── templates/
+│ ├── index.html
+│ ├── dashboard.html
+│ ├── issue.html
+│ └── verify.html
+│
+├── static/
+│ ├── css/
+│ ├── js/
+│ └── qr/
 
 ---
 
