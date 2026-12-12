@@ -1,55 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Verify</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate | TrustChain</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/verify" style="color: white;">Verify</a>
-    </nav>
-
-    <div class="card">
-        <h2>Verify Authenticity</h2>
-        
-        {% if not hash_value %}
-        <form method="POST" action="/verify">
-            <input type="text" name="hash" placeholder="Paste Blockchain Hash ID..." required>
-            <button type="submit" class="btn" style="background: #334155;">Verify Now</button>
-        </form>
-        {% endif %}
-
-        {% if result %}
+<main class="verify-page">
+    <header class="topbar"><a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.5 6v5.2c0 4.7 3.2 7.9 7.5 9.8 4.3-1.9 7.5-5.1 7.5-9.8V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span>TrustChain</span></a><div class="topbar-actions"><a class="nav-link" href="/">Issuer login</a></div></header>
+    <div class="verify-main">
+        <div class="verify-heading"><div class="brand-mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></div><h1>Verify a certificate</h1><p>Enter the certificate hash to check its authenticity.</p></div>
+        <section class="panel verify-panel">
+            {% if not hash_value %}
+            <form class="search-row" method="POST" action="/verify">
+                <input type="text" name="hash" placeholder="Paste certificate hash" required>
+                <button type="submit" class="btn">Verify now</button>
+            </form>
+            {% endif %}
+            {% if result %}
             <div class="result-box success">
-                <h2 style="color: var(--primary-green);">✔ Valid Certificate</h2>
-                <div style="text-align: left; margin-top: 20px;">
-                    <p><strong>Student:</strong> <span style="color: white;">{{ result[1] }}</span></p>
-                    <p><strong>Course:</strong> <span style="color: white;">{{ result[2] }}</span></p>
-                    <p><strong>Institution:</strong> <span style="color: white;">{{ result[3] }}</span></p>
-                    <p style="font-family: monospace; font-size: 12px; background: var(--bg-dark); padding: 10px; border-radius: 6px; word-break: break-all;">
-                        Hash: {{ result[4] }}
-                    </p>
+                <div class="result-title"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><h2>Valid certificate</h2></div>
+                <div class="result-grid">
+                    <div class="detail"><span>Student</span><strong>{{ result[1] }}</strong></div>
+                    <div class="detail"><span>Course</span><strong>{{ result[2] }}</strong></div>
+                    <div class="detail full"><span>Institution</span><strong>{{ result[3] }}</strong></div>
+                    <div class="detail full hash-detail"><span>Certificate hash</span><strong id="hashValue">{{ result[4] }}</strong></div>
                 </div>
             </div>
-
             {% if newly_issued %}
-            <div style="margin-top: 30px;">
-                <p>Scan to verify on mobile:</p>
-                <img src="{{ url_for('static', filename='qr/' + qr_filename) }}" style="width: 180px; border-radius: 12px; border: 4px solid white;">
-            </div>
+            <div class="qr-section"><span style="color:var(--muted);font-size:13px;">Scan to verify on mobile</span><br><img src="{{ url_for('static', filename='qr/' + qr_filename) }}" alt="Certificate verification QR code"></div>
             {% endif %}
-            
-            <br>
-            <a href="/issue" style="color: var(--primary-blue); text-decoration: none; font-size: 14px;">← Issue Another</a>
-
-        {% elif hash_value and result == None %}
-            <div class="result-box error">
-                <h2 style="color: var(--danger);">❌ Invalid Certificate</h2>
-                <p>No record of this hash on the institutional ledger.</p>
-                <a href="/verify" style="color: var(--text-muted); text-decoration: none; font-size: 14px; margin-top: 10px; display: inline-block;">Try Again</a>
-            </div>
-        {% endif %}
+            {% elif hash_value and result == None %}
+            <div class="result-box error"><div class="result-title"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6m0-6-6 6"/></svg><h2>Certificate not found</h2></div><p style="margin:0;color:#8f5260;font-size:13px;">This hash does not match any record on the institutional ledger.</p></div>
+            {% endif %}
+        </section>
     </div>
+</main>
 </body>
 </html>

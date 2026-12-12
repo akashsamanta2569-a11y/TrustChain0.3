@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issuer sign in | TrustChain</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<main class="auth-page">
+    <section class="auth-story">
+        <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.5 6v5.2c0 4.7 3.2 7.9 7.5 9.8 4.3-1.9 7.5-5.1 7.5-9.8V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span class="brand-text">TrustChain</span></a>
+        <div class="hero-copy"><div class="eyebrow">Issuer workspace</div><h1>Credentials that<br><span>carry confidence.</span></h1><p>Create and manage digital certificates from your institution's secure issuer workspace.</p></div>
+        <div class="trust-row"><div class="trust-item">✓ &nbsp; Simple credential issuing</div><div class="trust-item">✓ &nbsp; Transparent records</div></div>
+    </section>
+    <section class="auth-panel">
+        <div class="login-card">
+            <a class="back-home" href="/">← Back to TrustChain</a>
+            <h2>Welcome back</h2>
+            <p>Sign in to access the issuer workspace.</p>
+            <form action="/login" method="POST">
+                <div class="field"><label for="email">Email address</label><input id="email" type="text" name="email" placeholder="admin@institution.edu" required></div>
+                <div class="field"><label for="password">Password</label><input id="password" type="password" name="password" placeholder="Enter your password" required></div>
+                <button class="btn btn-full" type="submit">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+            </form>
+            <a class="verify-link" href="/verify">Need to check a credential? <strong>Verify here</strong></a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

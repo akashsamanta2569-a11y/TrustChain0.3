@@ -48,19 +48,22 @@ def generate_qr(cert_hash, host_url):
 def home():
     return render_template("index.html")
 
-@app.route("/login", methods=["POST"])
+@app.route("/login", methods=["GET", "POST"])
 def login():
+    if request.method == "GET":
+        return render_template("login.html")
+
     password = request.form.get("password")
     if password == "admin123":
         session["logged_in"] = True
         return redirect(url_for("issue"))
     else:
-        return redirect(url_for("home"))
+        return redirect(url_for("login"))
 
 @app.route("/issue", methods=["GET", "POST"])
 def issue():
     if not session.get("logged_in"):
-        return redirect(url_for("home"))
+        return redirect(url_for("login"))
 
     if request.method == "POST":
         student = request.form["student"]
@@ -90,7 +93,7 @@ def issue():
 @app.route("/dashboard")
 def dashboard():
     if not session.get("logged_in"):
-        return redirect(url_for("home"))
+        return redirect(url_for("login"))
 
     conn = sqlite3.connect("certificates.db")
     cursor = conn.cursor()
