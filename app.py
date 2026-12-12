@@ -11,17 +11,10 @@ import time
 from database import get_connection, init_db, placeholder
 
 app = Flask(__name__)
-if os.environ.get("VERCEL") == "1":
-    missing_settings = [
-        name for name in ("DATABASE_URL", "SECRET_KEY", "ADMIN_PASSWORD")
-        if not os.environ.get(name)
-    ]
-    if missing_settings:
-        raise RuntimeError(
-            "Set these Vercel environment variables before deploying: "
-            + ", ".join(missing_settings)
-        )
-app.secret_key = os.environ.get("SECRET_KEY", "local-development-secret")
+is_vercel = os.environ.get("VERCEL") == "1"
+app.secret_key = os.environ.get("SECRET_KEY") or (
+    os.urandom(32) if is_vercel else "local-development-secret"
+)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 
 _database_initialized = False
@@ -30,7 +23,20 @@ _database_initialized = False
 @app.before_request
 def ensure_database():
     global _database_initialized
-    if not _database_initialized:
+    required_settings = {
+        "login": ("SECRET_KEY", "ADMIN_PASSWORD"),
+        "issue": ("SECRET_KEY", "DATABASE_URL"),
+        "dashboard": ("SECRET_KEY", "DATABASE_URL"),
+        "verify": ("DATABASE_URL",),
+    }.get(request.endpoint, ())
+    missing_settings = [name for name in required_settings if not os.environ.get(name)]
+    if missing_settings:
+        return (
+            "Configure these Vercel environment variables to use this feature: "
+            + ", ".join(missing_settings),
+            503,
+        )
+    if request.endpoint in {"issue", "dashboard", "verify"} and not _database_initialized:
         init_db()
         _database_initialized = True
 

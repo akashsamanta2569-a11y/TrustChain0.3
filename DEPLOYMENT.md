@@ -18,7 +18,7 @@ Generate a session secret locally with:
 python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-Keep these values in Vercel's environment-variable settings; do not commit them. The app checks that all three are configured when running on Vercel. Database initialization happens on the first request. QR codes are generated in memory so no writable local filesystem is required.
+Keep these values in Vercel's environment-variable settings; do not commit them. The landing page remains available before setup, while sign-in and certificate features report a clear configuration error until their required values are set. Database initialization happens on the first data request. QR codes are generated in memory so no writable local filesystem is required.
 
 ## Deploy
 
