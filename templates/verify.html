@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verify Certificate | TrustChain</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <main class="verify-page">
@@ -29,7 +29,7 @@
                 </div>
             </div>
             {% if newly_issued %}
-            <div class="qr-section"><span style="color:var(--muted);font-size:13px;">Scan to verify on mobile</span><br><img src="{{ url_for('static', filename='qr/' + qr_filename) }}" alt="Certificate verification QR code"></div>
+            <div class="qr-section"><span style="color:var(--muted);font-size:13px;">Scan to verify on mobile</span><br><img src="{{ qr_data_uri }}" alt="Certificate verification QR code"></div>
             {% endif %}
             {% elif hash_value and result == None %}
             <div class="result-box error"><div class="result-title"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6m0-6-6 6"/></svg><h2>Certificate not found</h2></div><p style="margin:0;color:#8f5260;font-size:13px;">This hash does not match any record on the institutional ledger.</p></div>
